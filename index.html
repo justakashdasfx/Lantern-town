@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Lantern Town</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<div id="app"><div id="dev" data-layout="symmetric">
+<div id="scr"><div id="gs"><div id="tt"></div>
+<div id="mm" class="hide"><div class="mmh"><span class="mmt"></span><button class="mmx" aria-label="Close map">✕</button></div><canvas></canvas><div id="mmd"></div></div>
+<div id="nav" class="hide"><i>➤</i><span></span></div></div></div>
+<div id="bar"><b class="lg">☾ Lantern Town</b><span id="st"></span><span id="clk"></span><span id="nst">offline</span></div>
+<div id="deck">
+<div id="pills"><button class="pl" data-k="BACK"><i>‹</i>BACK</button><button class="pl" data-k="MENU"><i>☰</i>MENU</button><button class="pl" data-k="MAP"><i>◎</i>MAP</button><button class="pl" data-k="SELECT"><i>◈</i>SELECT</button></div>
+<div id="acts">
+<button id="btnB" class="kc" data-k="B" aria-label="Hold to run" style="--l:#ffb3a0;--c:#ff7a5c;--d:#a8402a">B<small>RUN</small></button>
+<button id="btnE" class="kc" data-k="E" aria-label="Chat / Emote" style="--l:#aef0e4;--c:#4fd1bd;--d:#1d7f71">💬<small>EMOTE</small></button>
+<button id="btnA" class="kc" data-k="A" aria-label="Interact" style="--l:#ffe39a;--c:#ffbf3f;--d:#b87a10">A<small>ACT</small></button>
+<button id="btnBag" class="kc" data-k="BAG" aria-label="Bag" style="--l:#d7caff;--c:#9b86ff;--d:#5440b8">🎒<small>BAG</small></button>
+</div>
+<div id="dp"><div class="h"></div><div class="v"></div>
+<button class="dk" data-k="U" aria-label="Up" style="left:33%;top:0">▲</button>
+<button class="dk" data-k="D" aria-label="Down" style="left:33%;bottom:0">▼</button>
+<button class="dk" data-k="L" aria-label="Left" style="left:0;top:33%">◀</button>
+<button class="dk" data-k="R" aria-label="Right" style="right:0;top:33%">▶</button></div>
+<div id="jz"><div id="js"><div id="kn"></div></div></div>
+</div>
+</div>
+<div id="pn" class="hide"></div>
+</div>
+<script>
+(function(){var box;function show(m){if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:45vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fdd;font:11px monospace;z-index:99999;white-space:pre-wrap;border-radius:8px';document.body.appendChild(box)}box.textContent+=m+'\n'}
+window.addEventListener('error',function(e){show('ERROR: '+e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',function(e){show('PROMISE: '+((e.reason&&e.reason.message)||e.reason))});})();
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
