@@ -38,6 +38,8 @@ export class WorldScene extends Phaser.Scene {
   private route: Tile[] | null = null;
   private lastTile = '';
   private lastDraw = 0;
+  /** Input listeners this scene added, so shutdown removes only its own. */
+  private bound: [string, () => void][] = [];
 
   constructor() {
     super('World');
@@ -75,10 +77,12 @@ export class WorldScene extends Phaser.Scene {
 
     this.chars = [p];
     if (!this.interior) {
-      this.chars.push(
+      // Kept in state so NPCs stay where they were when you come back out of a building.
+      state.npcs[key] ??= [
         new Character('n1', 'npc', 'Mira', { skin: 2, hair: 1, hairColor: 3, top: 2, hat: 2 }, new WanderBrain(200, 150), 200, 150),
         new Character('n2', 'npc', 'Ben', { skin: 0, hair: 0, hairColor: 1, top: 3, hat: 1 }, new WanderBrain(300, 160), 300, 160),
-      );
+      ];
+      this.chars.push(...state.npcs[key]);
     }
     this.views = this.chars.map((c) => new CharacterView(this, c));
     this.armed = !this.inDoor();
@@ -100,25 +104,32 @@ export class WorldScene extends Phaser.Scene {
     this.scale.on('resize', this.fit, this);
     cam.fadeIn(250, FR, FG, FB);
 
-    ui.setCoins(10);
-    ui.setCreatures(0, 2);
+    ui.setCoins(state.coins);
+    ui.setCreatures(state.creatures.found, state.creatures.total);
     ui.toast(String(prop(this.map.properties, 'title') ?? key));
-    input.on('A', () => ui.toast('A: interact'), this);
-    input.on('E', () => ui.toast('Emote'), this);
-    input.on('BAG', () => ui.toast('Bag (sheets arrive in F11)'), this);
-    input.on('MENU', () => ui.toast('Menu (sheets arrive in F11)'), this);
-    input.on('MAP', () => this.mini.toggle(), this);
-    input.on('BACK', () => (this.mini.isOpen ? this.mini.hide() : ui.toast('Back')), this);
-    input.on('SELECT', () => {
+    this.bound = [];
+    this.bind('A', () => ui.toast('A: interact'));
+    this.bind('E', () => ui.toast('Emote'));
+    this.bind('BAG', () => ui.toast('Bag (sheets arrive in F11)'));
+    this.bind('MENU', () => ui.toast('Menu (sheets arrive in F11)'));
+    this.bind('MAP', () => this.mini.toggle());
+    this.bind('BACK', () => (this.mini.isOpen ? this.mini.hide() : ui.toast('Back')));
+    this.bind('SELECT', () => {
       const next = ui.LAYOUTS[(ui.LAYOUTS.indexOf(ui.getLayout()) + 1) % ui.LAYOUTS.length];
       ui.setLayout(next);
       ui.toast(`Controls: ${next}`);
-    }, this);
+    });
     this.events.once('shutdown', () => {
       this.scale.off('resize', this.fit, this);
-      input.removeAllListeners();
+      this.bound.forEach(([ev, fn]) => input.off(ev, fn, this));
+      this.bound = [];
       this.mini.hide();
     });
+  }
+
+  private bind(ev: string, fn: () => void): void {
+    input.on(ev, fn, this);
+    this.bound.push([ev, fn]);
   }
 
   update(time: number, delta: number): void {

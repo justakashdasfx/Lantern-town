@@ -1,6 +1,7 @@
 # Lantern Town
 
 Cozy handheld-console-style town game. Phase 1 = offline, one city block, computer-controlled characters.
+Progress and the task list live in `phase-1-plan.md`.
 
 ## Requirements
 - Node.js 20.19 or newer (https://nodejs.org)
@@ -11,6 +12,7 @@ npm install
 npm run dev        # prints a Local and a Network URL
 ```
 Open the **Network** URL on your phone (same Wi-Fi) to test on the real device.
+In dev mode, script errors show in a red box at the bottom of the screen (`src/ui/debug.ts`); builds don't include it.
 
 ## Build and deploy to Vercel
 ```bash
@@ -25,15 +27,14 @@ npm run preview    # serves /dist locally
 ```
 src/
   main.ts            game setup (Phaser config)
-  core/              constants, clock, characters, saving (grows from F3)
-  scenes/            BootScene, HelloScene (F1 proof), later Outdoor/Interior
-  ui/                sheets and widgets (F11)
-  data/              JSON content (F12 onwards)
+  core/              constants, state, input, characters, pathfinding, map collision
+  scenes/            BootScene (registers maps, art), WorldScene (plays any map)
+  art/               placeholder tileset drawn in code (asset-key interface)
+  ui/                console shell, map overlay, dev error box (sheets arrive in F11)
+  data/maps/         Tiled JSON maps: lantern_row, home, library, boutique
 public/
-  assets/            art and audio (F6)
+  assets/            real art goes here, listed in manifest.json
 ```
 
-## F1 is done when
-- `npm run dev` shows the LANTERN TOWN screen with a glowing lantern, a tile grid, a live UTC clock and an fps readout.
-- The same screen loads from your Vercel URL on your phone.
-- Rotating the phone resizes it without a glitch.
+## Status
+F1 to F6 plus the map overlay are built. See the progress log in `phase-1-plan.md`.

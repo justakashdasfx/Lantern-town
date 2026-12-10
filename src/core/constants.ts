@@ -1,5 +1,5 @@
 export const GAME_NAME = 'Lantern Town';
-export const VERSION = '0.1.0-f1';
+export const VERSION = '0.1.0-f6';
 
 /** One map tile is 16x16 world units. */
 export const TILE = 16;

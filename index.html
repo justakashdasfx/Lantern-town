@@ -34,11 +34,6 @@
 </div>
 <div id="pn" class="hide"></div>
 </div>
-<script>
-(function(){var box;function show(m){if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:45vh;overflow:auto;margin:0;padding:10px;background:#300;color:#fdd;font:11px monospace;z-index:99999;white-space:pre-wrap;border-radius:8px';document.body.appendChild(box)}box.textContent+=m+'\n'}
-window.addEventListener('error',function(e){show('ERROR: '+e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))});
-window.addEventListener('unhandledrejection',function(e){show('PROMISE: '+((e.reason&&e.reason.message)||e.reason))});})();
-</script>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import './ui/debug';
 import Phaser from 'phaser';
 import './ui/shell.css';
 import { COLORS } from './core/constants';
