@@ -3,13 +3,25 @@ import { input } from './input';
 export type Dir = 'down' | 'up' | 'left' | 'right';
 export type Kind = 'player' | 'npc' | 'remote';
 
-/** Indexes into the palettes and layers of the art set. */
+/** Accessory flags. Combine with | (e.g. ACC.GLASSES | ACC.SCARF). */
+export const ACC = { GLASSES: 1, SCARF: 2, PACK: 4, PHONES: 8, FLOWER: 16 } as const;
+
+/** Indexes into the palettes in characterView.ts (see PALETTE_SIZES there). Optional fields default to 0. */
 export interface Look {
   skin: number;
+  /** Hairstyle: 0 crop, 1 curly puff, 2 long, 3 bun, 4 spiky. */
   hair: number;
   hairColor: number;
   top: number;
+  /** Hat: 0 none, 1 cap, 2 beanie, 3 straw hat, 4 cat ears. */
   hat: number;
+  /** Top pattern: 0 plain, 1 stripes, 2 dots, 3 overalls. */
+  pattern?: number;
+  hatColor?: number;
+  pants?: number;
+  shoes?: number;
+  /** Bit flags from ACC. */
+  acc?: number;
 }
 
 /** What a controller wants this frame: direction (each axis -1..1) and whether to run. */

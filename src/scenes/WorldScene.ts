@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { Character, WanderBrain } from '../core/character';
+import { ACC, Character, WanderBrain } from '../core/character';
 import { CharacterView } from '../core/characterView';
 import { COLORS } from '../core/constants';
 import { input } from '../core/input';
@@ -79,8 +79,11 @@ export class WorldScene extends Phaser.Scene {
     if (!this.interior) {
       // Kept in state so NPCs stay where they were when you come back out of a building.
       state.npcs[key] ??= [
-        new Character('n1', 'npc', 'Mira', { skin: 2, hair: 1, hairColor: 3, top: 2, hat: 2 }, new WanderBrain(200, 150), 200, 150),
-        new Character('n2', 'npc', 'Ben', { skin: 0, hair: 0, hairColor: 1, top: 3, hat: 1 }, new WanderBrain(300, 160), 300, 160),
+        new Character('n1', 'npc', 'Mira', { skin: 2, hair: 2, hairColor: 3, top: 2, hat: 3, hatColor: 3, pattern: 2, acc: ACC.FLOWER, shoes: 2 }, new WanderBrain(200, 150), 200, 150),
+        new Character('n2', 'npc', 'Ben', { skin: 0, hair: 4, hairColor: 1, top: 3, hat: 0, pattern: 1, pants: 2, acc: ACC.GLASSES | ACC.PACK }, new WanderBrain(300, 160), 300, 160),
+        new Character('n3', 'npc', 'Juno', { skin: 3, hair: 1, hairColor: 0, top: 4, hat: 0, pattern: 3, pants: 1, shoes: 3, acc: ACC.PHONES }, new WanderBrain(120, 150), 120, 150),
+        new Character('n4', 'npc', 'Otto', { skin: 0, hair: 3, hairColor: 5, top: 6, hat: 0, pants: 2, acc: ACC.GLASSES | ACC.SCARF }, new WanderBrain(170, 200), 170, 200),
+        new Character('n5', 'npc', 'Nia', { skin: 1, hair: 2, hairColor: 6, top: 7, hat: 4, hatColor: 6, pattern: 1, shoes: 1, acc: ACC.PACK }, new WanderBrain(400, 150), 400, 150),
       ];
       this.chars.push(...state.npcs[key]);
     }
